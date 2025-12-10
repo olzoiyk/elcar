@@ -54,9 +54,102 @@
             <input type = "range" id = "rangeFilter" min = "200" max="600" value = "200">
             <!--Text span showing current slider value-->
             <span id = "rangeValue"> 200 km</span>
+
+            <!--Price filter: user selects max price-->
+            <label for = "priceFilter">Max Price:</label>
+            <select id="priceFilter">
+              <option value="">Any Price</option>
+              <option value="50000">Under $50k</option>
+              <option value="75000">Under $75K</option>
+              <option value="100000">Under $100k</option>
+            </select>
+
+            <!--Filter by drivetrain type-->
+            <label for = "DrevetrainFilter">Drive Type:</label>
+            <select id="drivetrainFilter">
+              <option value="FWD">Front-Wheel Drive</option>
+              <option value="RWD">Rear-Wheel Drive</option>
+              <option value="AWD">All-Wheel Drive</option>
+            </select>
           </div>
         </div>
       </section>
+
+      <!--Main grid with all car cards-->
+      <!-- id="cars" used by nav link "Browse Cars"-->
+      <section id = "cars" class="cars-grid">
+        <div class = "container">
+          <h3>Electric vehicles</h3>
+          <!--JS will inject car cards into this div-->
+          <div id="carContainer" class="grid">
+            <!--Cars will be populated by JavaScript-->
+          </div>
+        </div>
+      </section>
+
+      <!--Comparision section (initially hidden with inline style)-->
+      <section id="compare" class="compare-section" style="display: none;">
+        <div class="container">
+          <h3>Compare vehicles</h3>
+          <!--JS will inject comparision cards here-->
+          <div id="compareContainer" class="compare-grid">
+            <!--Comparision will be populated by JS-->
+          </div>
+          <!--Button to clear comparision list-->
+          <button id="clearCompare">Clear Comparision</button>
+        </div>
+      </section>
     </main>
+
+    <!--Car Details Modal(pupup)-->
+    <!--Hidden by default using inline style-->
+    <div id="carModal" class="modal" style="display: none;">
+      <div class = "modal-content">
+        <div class = "modal-header">
+          <!--Title is filled by JS with "Make Model"-->
+          <h2 id="modelTitle"></h2>
+          <!--Close button (x)-->
+          <span class="close">&times;</span>
+        </div>
+        <div class="modal-body">
+          <!--Main grid inside modal with separate sections-->
+          <div class="modal-grid">
+
+            <!--General Info section-->
+            <div class="modal-section">
+              <h3>--General Information</h3>
+              <div class="detail-grid">
+                <!--Each detail-item is label + value -->
+                <div class="detail-label">Make:</div>
+                <span class="detail-value" id="modalMake"></span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Model:</span>
+                <span class="detail-value" id="modalModer"></span>
+              </div>
+              <div class = "detail-item">
+                <span class="detail-label">Year:</span>
+                <span class="detail-value" id="modalYear"></span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Price:</span>
+                <span class="detail-value" id="modalPrice"></span>
+              </div>
+              <div class="detail-label">
+                <span class="detail-label">Seating:</span>
+                <span class="detail-value" id="modalSeating"></span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Wheel Drive:</span>
+                <span class="detail-value" id="modalWheelDrive"></span>
+              </div>
+            </div>
+          </div>
+
+          <!--Performance section-->
+          
+        </div>
+      </div>
+    </div>
   </body>
 </html>
