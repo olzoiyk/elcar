@@ -1,155 +1,254 @@
 <!DOCTYPE html>
-<html lang = "en">
-  <head>
+<html lang="en">
+<head>
+    <!-- Set character encoding -->
     <meta charset="UTF-8">
-    <meta name = "viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Make the page responsive on mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Electric Cars Database</title>
+    
+    <!-- Embedded SVG favicon as a data URL -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'><circle cx='32' cy='32' r='30' fill='%23667eea' stroke='%234f46e5' stroke-width='2'/><text x='32' y='45' font-family='Arial, sans-serif' font-size='36' font-weight='bold' fill='%23ffffff' text-anchor='middle'>E</text><path d='M45 20 L48 16 L46 16 L49 12 L46 16 L47 16 L45 20 Z' fill='%23fbbf24' stroke='%23f59e0b' stroke-width='0.5'/></svg>">
     
+    <!-- Link to main CSS file -->
     <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
+</head>
+<body>
+    <!-- Top navigation / logo area -->
     <header>
-      <div class="container">
-        <h1>⚡ Electric Cars Database</h1>
-        <nav>
-          <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#cars">Browse</a></li>
-            <li><a href="#compare">Compare</a></li>
-          </ul>
-        </nav>
-      </div>
+        <div class="container">
+            <!-- Site title -->
+            <h1>⚡ Electric Cars Database</h1>
+            <!-- Navigation menu -->
+            <nav>
+                <ul>
+                    <!-- Links scroll to sections in the same page -->
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#cars">Browse Cars</a></li>
+                    <li><a href="#compare">Compare</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main>
-      <!--Hero section to narrow down results-->
-      <section id = "hero" class="hero">
-        <div class = "container">
-          <h2>Discover the Future of Driving</h2>
-          <p>Compare specifications, dimensions, and range of electric vehicles</p>
-          <!--Search bar + button -->
-          <div class = "search-container">
-            <!--Text input for searching make/model-->
-            <input type = "text" id="searchInput" placeholder="Search by make or model...">
-            <!--Button that triggers search-->
-            <button id="searchBtn">Search</button>
-          </div>
-        </div>
-      </section>
-      <!--Filters section to narrow down results-->
-      <section id="filters" class="filters">
-        <div class = "container">
-          <h3>Filter Cars</h3>
-          <div class = "filter-group">
-            <!--Filter by car make (brand)-->
-            <label for = "makeFilter">Make:</label>
-            <select id = "makeFilter">
-              <!--Empty value means "no filter"-->
-              <option value="">All makes</option>
-            </select>
+        <!-- Hero / intro section -->
+        <!-- id="hero" for styling, #home is used by nav link -->
+        <section id="hero" class="hero">
+            <div class="container">
+                <h2>Discover the Future of Driving</h2>
+                <p>Compare specifications, dimensions, and range of electric vehicles</p>
+                <!-- Search bar + button -->
+                <div class="search-container">
+                    <!-- Text input for searching make/model -->
+                    <input type="text" id="searchInput" placeholder="Search by make or model...">
+                    <!-- Button that triggers search -->
+                    <button id="searchBtn">Search</button>
+                </div>
+            </div>
+        </section>
 
-            <!--Range slider for minimum range-->
-            <label for = "rangeFilter">Min Range (km):</label>
-            <input type = "range" id = "rangeFilter" min = "200" max="600" value = "200">
-            <!--Text span showing current slider value-->
-            <span id = "rangeValue"> 200 km</span>
+        <!-- Filters section to narrow down results -->
+        <section id="filters" class="filters">
+            <div class="container">
+                <h3>Filter Cars</h3>
+                <div class="filter-group">
+                    <!-- Filter by car make (brand) -->
+                    <label for="makeFilter">Make:</label>
+                    <select id="makeFilter">
+                        <!-- Empty value means "no filter" -->
+                        <option value="">All Makes</option>
+                    </select>
+                    
+                    <!-- Range slider for minimum range -->
+                    <label for="rangeFilter">Min Range (km):</label>
+                    <input type="range" id="rangeFilter" min="200" max="600" value="200">
+                    <!-- Text span showing current slider value -->
+                    <span id="rangeValue">200 km</span>
+                    
+                    <!-- Price filter: user selects max price -->
+                    <label for="priceFilter">Max Price:</label>
+                    <select id="priceFilter">
+                        <option value="">Any Price</option>
+                        <option value="50000">Under $50k</option>
+                        <option value="75000">Under $75k</option>
+                        <option value="100000">Under $100k</option>
+                    </select>
+                    
+                    <!-- Filter by drivetrain type -->
+                    <label for="drivetrainFilter">Drive Type:</label>
+                    <select id="drivetrainFilter">
+                        <option value="">All Types</option>
+                        <option value="FWD">Front-Wheel Drive</option>
+                        <option value="RWD">Rear-Wheel Drive</option>
+                        <option value="AWD">All-Wheel Drive</option>
+                    </select>
+                </div>
+            </div>
+        </section>
 
-            <!--Price filter: user selects max price-->
-            <label for = "priceFilter">Max Price:</label>
-            <select id="priceFilter">
-              <option value="">Any Price</option>
-              <option value="50000">Under $50k</option>
-              <option value="75000">Under $75K</option>
-              <option value="100000">Under $100k</option>
-            </select>
+        <!-- Main grid with all car cards -->
+        <!-- id="cars" used by nav link "Browse Cars" -->
+        <section id="cars" class="cars-grid">
+            <div class="container">
+                <h3>Electric Vehicles</h3>
+                <!-- JS will inject car cards into this div -->
+                <div id="carsContainer" class="grid">
+                    <!-- Cars will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
 
-            <!--Filter by drivetrain type-->
-            <label for = "DrevetrainFilter">Drive Type:</label>
-            <select id="drivetrainFilter">
-              <option value="FWD">Front-Wheel Drive</option>
-              <option value="RWD">Rear-Wheel Drive</option>
-              <option value="AWD">All-Wheel Drive</option>
-            </select>
-          </div>
-        </div>
-      </section>
-
-      <!--Main grid with all car cards-->
-      <!-- id="cars" used by nav link "Browse Cars"-->
-      <section id = "cars" class="cars-grid">
-        <div class = "container">
-          <h3>Electric vehicles</h3>
-          <!--JS will inject car cards into this div-->
-          <div id="carContainer" class="grid">
-            <!--Cars will be populated by JavaScript-->
-          </div>
-        </div>
-      </section>
-
-      <!--Comparision section (initially hidden with inline style)-->
-      <section id="compare" class="compare-section" style="display: none;">
-        <div class="container">
-          <h3>Compare vehicles</h3>
-          <!--JS will inject comparision cards here-->
-          <div id="compareContainer" class="compare-grid">
-            <!--Comparision will be populated by JS-->
-          </div>
-          <!--Button to clear comparision list-->
-          <button id="clearCompare">Clear Comparision</button>
-        </div>
-      </section>
+        <!-- Comparison section (initially hidden with inline style) -->
+        <section id="compare" class="compare-section" style="display: none;">
+            <div class="container">
+                <h3>Compare Vehicles</h3>
+                <!-- JS will inject comparison cards here -->
+                <div id="compareContainer" class="compare-grid">
+                    <!-- Comparison will be populated by JavaScript -->
+                </div>
+                <!-- Button to clear comparison list -->
+                <button id="clearCompare">Clear Comparison</button>
+            </div>
+        </section>
     </main>
 
-    <!--Car Details Modal(pupup)-->
-    <!--Hidden by default using inline style-->
+    <!-- Car Details Modal (popup) -->
+    <!-- Hidden by default using inline style -->
     <div id="carModal" class="modal" style="display: none;">
-      <div class = "modal-content">
-        <div class = "modal-header">
-          <!--Title is filled by JS with "Make Model"-->
-          <h2 id="modelTitle"></h2>
-          <!--Close button (x)-->
-          <span class="close">&times;</span>
-        </div>
-        <div class="modal-body">
-          <!--Main grid inside modal with separate sections-->
-          <div class="modal-grid">
-
-            <!--General Info section-->
-            <div class="modal-section">
-              <h3>--General Information</h3>
-              <div class="detail-grid">
-                <!--Each detail-item is label + value -->
-                <div class="detail-label">Make:</div>
-                <span class="detail-value" id="modalMake"></span>
-              </div>
-              <div class="detail-item">
-                <span class="detail-label">Model:</span>
-                <span class="detail-value" id="modalModer"></span>
-              </div>
-              <div class = "detail-item">
-                <span class="detail-label">Year:</span>
-                <span class="detail-value" id="modalYear"></span>
-              </div>
-              <div class="detail-item">
-                <span class="detail-label">Price:</span>
-                <span class="detail-value" id="modalPrice"></span>
-              </div>
-              <div class="detail-label">
-                <span class="detail-label">Seating:</span>
-                <span class="detail-value" id="modalSeating"></span>
-              </div>
-              <div class="detail-item">
-                <span class="detail-label">Wheel Drive:</span>
-                <span class="detail-value" id="modalWheelDrive"></span>
-              </div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <!-- Title is filled by JS with "Make Model" -->
+                <h2 id="modalTitle"></h2>
+                <!-- Close button (×) -->
+                <span class="close">&times;</span>
             </div>
-          </div>
+            <div class="modal-body">
+                <!-- Main grid inside modal with separate sections -->
+                <div class="modal-grid">
 
-          <!--Performance section-->
-          
+                    <!-- General Info section -->
+                    <div class="modal-section">
+                        <h3>General Information</h3>
+                        <div class="detail-grid">
+                            <!-- Each detail-item is label + value -->
+                            <div class="detail-item">
+                                <span class="detail-label">Make:</span>
+                                <span class="detail-value" id="modalMake"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Model:</span>
+                                <span class="detail-value" id="modalModel"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Year:</span>
+                                <span class="detail-value" id="modalYear"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Price:</span>
+                                <span class="detail-value" id="modalPrice"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Seating:</span>
+                                <span class="detail-value" id="modalSeating"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Wheel Drive:</span>
+                                <span class="detail-value" id="modalWheelDrive"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Performance section -->
+                    <div class="modal-section">
+                        <h3>Performance</h3>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">Range:</span>
+                                <span class="detail-value" id="modalRange"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">0-100 km/h:</span>
+                                <span class="detail-value" id="modalAcceleration"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Top Speed:</span>
+                                <span class="detail-value" id="modalTopSpeed"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Efficiency:</span>
+                                <span class="detail-value" id="modalEfficiency"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Battery & Charging section -->
+                    <div class="modal-section">
+                        <h3>Battery & Charging</h3>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">Battery Capacity:</span>
+                                <span class="detail-value" id="modalBattery"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Charging Time (10-80%):</span>
+                                <span class="detail-value" id="modalCharging"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dimensions section -->
+                    <div class="modal-section">
+                        <h3>Dimensions</h3>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">Length:</span>
+                                <span class="detail-value" id="modalLength"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Width:</span>
+                                <span class="detail-value" id="modalWidth"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Height:</span>
+                                <span class="detail-value" id="modalHeight"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Wheelbase:</span>
+                                <span class="detail-value" id="modalWheelbase"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Weight:</span>
+                                <span class="detail-value" id="modalWeight"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Rim Size:</span>
+                                <span class="detail-value" id="modalRimSize"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Features section spanning full width -->
+                    <div class="modal-section full-width">
+                        <h3>Features</h3>
+                        <!-- JS will create feature tags here -->
+                        <div id="modalFeatures" class="features-list"></div>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
     </div>
-  </body>
+
+    <!-- Page footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Electric Cars Database. Data compiled from various sources.</p>
+        </div>
+    </footer>
+
+    <!-- Data file: car objects + helper functions -->
+    <script src="data.js"></script>
+    <!-- Main app logic -->
+    <script src="script.js"></script>
+</body>
 </html>
