@@ -178,6 +178,13 @@ nav a:hover {
     font-size: 0.9rem;         /* Slightly smaller text */
 }
 
+/* Override styles just for the range */
+.filter-group input[type="range"] {
+    padding: 0;            /* Remove padding so the track uses full width */
+    border: none;          /* Optional: range usually doesn’t need a border */
+    width: 200px;          /* Or 100% if you want it to stretch */
+}
+
 /* Minimum width for select elements */
 .filter-group select {
     min-width: 120px;          /* Ensure dropdowns are not too narrow */
