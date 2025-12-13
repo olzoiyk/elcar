@@ -1,29 +1,30 @@
-// Electric cars database: an array of car objects
+// Electric cars database (same cars you had, minor tweaks)
+
 const electricCars = [
     {
-        id: 1,                       // Unique ID for this car
-        make: "Tesla",               // Brand
-        model: "Model S",            // Model name
-        year: 2024,                  // Model year
-        price: 94990,                // Price in USD (number)
-        range: 516,                  // Range in km
-        acceleration: 3.1,           // 0-100 km/h time in seconds
-        topSpeed: 200,               // Top speed in km/h
-        batteryCapacity: 100,        // Battery capacity in kWh
-        rimSize: "19-21",            // Rim size range in inches (string)
-        dimensions: {                // Nested object for size and weight
-            length: 4970,            // Length in mm
-            width: 1964,             // Width in mm
-            height: 1445,            // Height in mm
-            wheelbase: 2960,         // Wheelbase in mm
-            weight: 2162             // Weight in kg
+        id: 1,
+        make: "Tesla",
+        model: "Model S",
+        year: 2024,
+        price: 94990,
+        range: 516,
+        acceleration: 3.1,
+        topSpeed: 200,
+        batteryCapacity: 100,
+        rimSize: "19-21",
+        dimensions: {
+            length: 4970,
+            width: 1964,
+            height: 1445,
+            wheelbase: 2960,
+            weight: 2162
         },
-        features: ["Autopilot", "Premium Interior", "Air Suspension"], // List of features
-        efficiency: 5.8,             // Energy consumption (kWh/100 km)
-        chargingTime: 30,            // Time from 10–80% in minutes
-        drivetrain: "AWD",           // AWD / RWD / FWD
-        wheelDrive: "Four-Wheel Drive", // More human-readable drive type
-        seating: 5                   // Number of seats
+        features: ["Autopilot", "Premium Interior", "Air Suspension"],
+        efficiency: 5.8,
+        chargingTime: 30,
+        drivetrain: "AWD",
+        wheelDrive: "All-Wheel Drive",
+        seating: 5
     },
     {
         id: 2,
@@ -72,9 +73,8 @@ const electricCars = [
         efficiency: 6.1,
         chargingTime: 35,
         drivetrain: "AWD",
+        wheelDrive: "All-Wheel Drive",
         seating: 5
-        // wheelDrive not set here -> will appear as "undefined" in some views,
-        // which is fine for now but you could add e.g. wheelDrive: "All-Wheel Drive"
     },
     {
         id: 4,
@@ -98,6 +98,7 @@ const electricCars = [
         efficiency: 5.7,
         chargingTime: 31,
         drivetrain: "AWD",
+        wheelDrive: "All-Wheel Drive",
         seating: 5
     },
     {
@@ -122,6 +123,7 @@ const electricCars = [
         efficiency: 6.8,
         chargingTime: 23,
         drivetrain: "AWD",
+        wheelDrive: "All-Wheel Drive",
         seating: 4
     },
     {
@@ -146,6 +148,7 @@ const electricCars = [
         efficiency: 5.5,
         chargingTime: 31,
         drivetrain: "AWD",
+        wheelDrive: "All-Wheel Drive",
         seating: 5
     },
     {
@@ -170,6 +173,7 @@ const electricCars = [
         efficiency: 6.7,
         chargingTime: 22,
         drivetrain: "AWD",
+        wheelDrive: "All-Wheel Drive",
         seating: 4
     },
     {
@@ -194,6 +198,7 @@ const electricCars = [
         efficiency: 4.8,
         chargingTime: 20,
         drivetrain: "AWD",
+        wheelDrive: "All-Wheel Drive",
         seating: 5
     },
     {
@@ -218,6 +223,7 @@ const electricCars = [
         efficiency: 6.3,
         chargingTime: 38,
         drivetrain: "AWD",
+        wheelDrive: "All-Wheel Drive",
         seating: 5
     },
     {
@@ -242,6 +248,7 @@ const electricCars = [
         efficiency: 4.2,
         chargingTime: 18,
         drivetrain: "RWD",
+        wheelDrive: "Rear-Wheel Drive",
         seating: 5
     },
     {
@@ -266,6 +273,7 @@ const electricCars = [
         efficiency: 8.9,
         chargingTime: 40,
         drivetrain: "AWD",
+        wheelDrive: "All-Wheel Drive",
         seating: 5
     },
     {
@@ -290,47 +298,73 @@ const electricCars = [
         efficiency: 5.8,
         chargingTime: 36,
         drivetrain: "RWD",
+        wheelDrive: "Rear-Wheel Drive",
         seating: 5
     }
 ];
 
-// Helper function to get a sorted list of unique car makes
+// Unique makes for dropdown
 function getUniqueMakes() {
-    // Map all cars to their make, put them in a Set to remove duplicates,
-    // then spread back into an array and sort alphabetically.
     return [...new Set(electricCars.map(car => car.make))].sort();
 }
 
-// Helper function to filter cars based on multiple criteria
-function filterCars(
-    searchTerm = '', // text to match make or model
-    make = '',       // selected make filter
-    minRange = 0,    // minimum range in km
-    maxPrice = Infinity, // maximum allowed price
-    drivetrain = ''  // filter by drivetrain
-) {
-    return electricCars.filter(car => {
-        // Check if search term matches make or model (case-insensitive)
-        const matchesSearch = !searchTerm ||
-            car.make.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            car.model.toLowerCase().includes(searchTerm.toLowerCase());
-
-        // Match exact make if selected
-        const matchesMake = !make || car.make === make;
-        // Check if car range is >= required min
-        const matchesRange = car.range >= minRange;
-        // Check if price is <= selected max price
-        const matchesPrice = car.price <= maxPrice;
-        // Check drivetrain if filter is set
-        const matchesDrivetrain = !drivetrain || car.drivetrain === drivetrain;
-
-        // Only include car if all conditions are true
-        return matchesSearch && matchesMake && matchesRange && matchesPrice && matchesDrivetrain;
-    });
+// Bounds helpers
+function getRangeBounds() {
+    const ranges = electricCars.map(c => c.range);
+    return { min: Math.min(...ranges), max: Math.max(...ranges) };
 }
 
-// Export for Node.js/CommonJS environments (not used in browser)
-// This is harmless in normal browser usage.
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { electricCars, getUniqueMakes, filterCars };
+function getBatteryBounds() {
+    const caps = electricCars.map(c => c.batteryCapacity);
+    return { min: Math.min(...caps), max: Math.max(...caps) };
+}
+
+function getPriceBounds() {
+    const prices = electricCars.map(c => c.price);
+    return { min: Math.min(...prices), max: Math.max(...prices) };
+}
+
+// Main filter helper
+function filterCars({
+    search = '',
+    make = '',
+    drivetrain = '',
+    minRange = null,
+    maxRange = null,
+    minBattery = null,
+    maxBattery = null,
+    minPrice = null,
+    maxPrice = null
+}) {
+    return electricCars.filter(car => {
+        const matchesSearch =
+            !search ||
+            car.make.toLowerCase().includes(search.toLowerCase()) ||
+            car.model.toLowerCase().includes(search.toLowerCase());
+
+        const matchesMake = !make || car.make === make;
+
+        const matchesDrive = !drivetrain || car.drivetrain === drivetrain;
+
+        const matchesRangeMin = minRange === null || car.range >= minRange;
+        const matchesRangeMax = maxRange === null || car.range <= maxRange;
+
+        const matchesBatteryMin = minBattery === null || car.batteryCapacity >= minBattery;
+        const matchesBatteryMax = maxBattery === null || car.batteryCapacity <= maxBattery;
+
+        const matchesPriceMin = minPrice === null || car.price >= minPrice;
+        const matchesPriceMax = maxPrice === null || car.price <= maxPrice;
+
+        return (
+            matchesSearch &&
+            matchesMake &&
+            matchesDrive &&
+            matchesRangeMin &&
+            matchesRangeMax &&
+            matchesBatteryMin &&
+            matchesBatteryMax &&
+            matchesPriceMin &&
+            matchesPriceMax
+        );
+    });
 }

@@ -1,717 +1,543 @@
-/* ================================
-   Reset and base styles
-   ================================ */
+/* =============== Reset & Base =============== */
 
-/* Reset default margin/padding and set box model for all elements */
 * {
-    margin: 0;                 /* Remove default outer spacing */
-    padding: 0;                /* Remove default inner spacing */
-    box-sizing: border-box;    /* Include padding & border in width/height */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* Base typography and page background */
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; 
-    /* Use system fonts for a clean, modern look */
-
-    line-height: 1.6;          /* Set comfortable line spacing */
-    color: #333;               /* Main text color (dark gray) */
-    background-color: #f8fafc; /* Light gray-blue background */
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8fafc;
 }
 
-/* Utility container to center content and limit width */
 .container {
-    max-width: 1200px;         /* Limit content width on large screens */
-    margin: 0 auto;            /* Center container horizontally */
-    padding: 0 20px;           /* Add left/right padding */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
-
-/* ================================
-   Header
-   ================================ */
+/* =============== Header =============== */
 
 header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
-    /* Purple/indigo gradient background */
-
-    color: white;              /* White text in header */
-    padding: 1rem 0;           /* Vertical padding (top/bottom) */
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
-    /* Slight shadow under header for depth */
+    background: linear-gradient(135deg, #505050 0%, #00af00 100%);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
-/* Layout for content inside header (logo + nav) */
 header .container {
-    display: flex;             /* Use flexbox to arrange children */
-    justify-content: space-between;  /* Space between logo and nav */
-    align-items: center;       /* Vertically center items */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-/* Site title in header */
 header h1 {
-    font-size: 1.8rem;         /* Slightly larger font size */
-    font-weight: 700;          /* Bold text */
+    font-size: 1.8rem;
+    font-weight: 700;
 }
 
-/* Navigation: horizontal list */
 nav ul {
-    display: flex;             /* Arrange list items in a row */
-    list-style: none;          /* Remove default bullets */
-    gap: 2rem;                 /* Space between menu items */
+    display: flex;
+    list-style: none;
+    gap: 2rem;
 }
 
-/* Navigation links */
 nav a {
-    color: white;              /* White nav text */
-    text-decoration: none;     /* Remove underline */
-    font-weight: 500;          /* Semi-bold */
-    transition: opacity 0.3s;  /* Smooth hover transition */
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.3s;
 }
 
-/* Nav link hover effect */
 nav a:hover {
-    opacity: 0.8;              /* Slightly fade link on hover */
+    opacity: 0.8;
 }
 
-
-/* ================================
-   Hero Section
-   ================================ */
+/* =============== Hero =============== */
 
 .hero {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
-    /* Same gradient as header for visual continuity */
-
-    color: white;              /* White text in hero */
-    padding: 4rem 0;           /* Big vertical padding */
-    text-align: center;        /* Center text */
+    background: linear-gradient(135deg, #535353 0%, #00810b 100%);
+    color: white;
+    padding: 4rem 0;
+    text-align: center;
 }
 
-/* Main hero heading */
 .hero h2 {
-    font-size: 2.5rem;         /* Large headline */
-    margin-bottom: 1rem;       /* Space under heading */
-    font-weight: 700;          /* Bold text */
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
 }
 
-/* Hero subtitle text */
 .hero p {
-    font-size: 1.2rem;         /* Slightly larger than normal text */
-    margin-bottom: 2rem;       /* Space under paragraph */
-    opacity: 0.9;              /* Slight transparency for softer look */
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
 }
 
-/* Search bar container in hero */
 .search-container {
-    display: flex;             /* Align input and button in one row */
-    max-width: 500px;          /* Limit width of search area */
-    margin: 0 auto;            /* Center horizontally */
-    gap: 0;                    /* No gap (elements touch each other) */
+    display: flex;
+    max-width: 500px;
+    margin: 0 auto;
 }
 
-/* Search text input */
 #searchInput {
-    flex: 1;                   /* Take up remaining space */
-    padding: 12px 16px;        /* Inner padding */
-    border: none;              /* Remove default border */
-    border-radius: 8px 0 0 8px;/* Rounded corners on left side */
-    font-size: 1rem;           /* Base font size */
-    outline: none;             /* Remove blue outline on focus */
+    flex: 1;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px 0 0 8px;
+    font-size: 1rem;
+    outline: none;
 }
 
-/* Search button */
 #searchBtn {
-    padding: 12px 24px;        /* Inner padding */
-    background: #4ade80;       /* Green background */
-    color: white;              /* White text */
-    border: none;              /* No border */
-    border-radius: 0 8px 8px 0;/* Rounded corners on right side */
-    cursor: pointer;           /* Pointer on hover */
-    font-weight: 600;          /* Semi-bold text */
-    transition: background 0.3s; /* Smooth color change on hover */
+    padding: 12px 24px;
+    background: #4ade80;
+    color: white;
+    border: none;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
 }
 
-/* Search button hover state */
 #searchBtn:hover {
-    background: #22c55e;       /* Darker green on hover */
+    background: #22c55e;
 }
 
-
-/* ================================
-   Filters Section
-   ================================ */
+/* =============== Filters =============== */
 
 .filters {
-    background: white;         /* White background for filters */
-    padding: 2rem 0;           /* Vertical padding */
-    border-bottom: 1px solid #e2e8f0; 
-    /* Thin line separating filters from content below */
+    background: white;
+    padding: 2rem 0;
+    border-bottom: 1px solid #e2e8f0;
 }
 
-/* Filters section heading */
 .filters h3 {
-    margin-bottom: 1rem;       /* Space under heading */
-    color: #1e293b;            /* Dark blue-gray color */
+    margin-bottom: 1rem;
+    color: #1e293b;
 }
 
-/* Container for all filter controls */
 .filter-group {
-    display: flex;             /* Row layout */
-    align-items: center;       /* Vertically center items */
-    gap: 2rem;                 /* Space between groups */
-    flex-wrap: wrap;           /* Wrap onto multiple lines on small screens */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: flex-start;
 }
 
-/* Labels for filters */
-.filter-group label {
-    font-weight: 600;          /* Semi-bold */
-    color: #475569;            /* Gray-blue */
+.filter-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 
-/* Styles for select dropdowns and range input */
-.filter-group select,
-.filter-group input[type="range"] {
-    padding: 8px 12px;         /* Inner padding */
-    border: 1px solid #d1d5db; /* Light gray border */
-    border-radius: 6px;        /* Slightly rounded corners */
-    font-size: 0.9rem;         /* Slightly smaller text */
+.filter-block label {
+    font-weight: 600;
+    color: #475569;
+    font-size: 0.9rem;
 }
 
-/* Override styles just for the range */
-.filter-group input[type="range"] {
-    padding: 0;            /* Remove padding so the track uses full width */
-    border: none;          /* Optional: range usually doesn’t need a border */
-    width: 200px;          /* Or 100% if you want it to stretch */
+.filter-block select,
+.filter-block input[type="number"] {
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    min-width: 120px;
 }
 
-/* Minimum width for select elements */
-.filter-group select {
-    min-width: 120px;          /* Ensure dropdowns are not too narrow */
+.min-max-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
-/* Range value display (text next to slider) */
-#rangeValue {
-    font-weight: 600;          /* Semi-bold */
-    color: #4ade80;            /* Green color (matches button) */
+.min-max-group input[type="number"] {
+    width: 90px;
 }
 
-
-/* ================================
-   Cars Grid (main list of cards)
-   ================================ */
+/* =============== Cars Grid =============== */
 
 .cars-grid {
-    padding: 3rem 0;           /* Vertical padding around grid */
+    padding: 3rem 0;
 }
 
-/* Heading above cars grid */
 .cars-grid h3 {
-    margin-bottom: 2rem;       /* Space under the heading */
-    font-size: 1.8rem;         /* Larger text */
-    color: #1e293b;            /* Dark blue-gray */
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+    color: #1e293b;
 }
 
-/* Grid layout for car cards */
 .grid {
-    display: grid;             
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); 
-    /* Responsive columns: min 350px, otherwise share remaining space */
-
-    gap: 2rem;                 /* Space between cards */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
 }
 
-/* Individual car card */
 .car-card {
-    background: white;         /* White card background */
-    border-radius: 12px;       /* Rounded corners */
-    padding: 1.5rem;           /* Inner padding */
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08); 
-    /* Soft shadow for depth */
-
-    transition: transform 0.3s, box-shadow 0.3s; 
-    /* Smooth animation on hover */
-
-    border: 1px solid #e2e8f0; /* Light border around card */
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid #e2e8f0;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
-/* Hover effect for car card */
 .car-card:hover {
-    transform: translateY(-4px);  /* Slight lift upwards */
-    box-shadow: 0 8px 30px rgba(0,0,0,0.12); 
-    /* Stronger shadow on hover */
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
 }
 
-/* Header area in car card (title + price) */
 .car-header {
-    display: flex;             /* Title and price side by side */
-    justify-content: space-between; 
-    /* Push title left, price right */
-
-    align-items: flex-start;   /* Align items at the top */
-    margin-bottom: 1rem;       /* Space under header */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
 }
 
-/* Car title (make + model) */
 .car-title h4 {
-    font-size: 1.3rem;         /* Slightly large text */
-    color: #1e293b;            /* Dark blue-gray */
-    margin-bottom: 0.25rem;    /* Small space under title */
+    font-size: 1.3rem;
+    color: #1e293b;
+    margin-bottom: 0.25rem;
 }
 
-/* Small subtitle under car title (year, drive, seats) */
 .car-title p {
-    color: #64748b;            /* Gray-blue */
-    font-size: 0.9rem;         /* Smaller text */
+    color: #64748b;
+    font-size: 0.9rem;
 }
 
-/* Price pill on card */
 .car-price {
-    background: #f0fdf4;       /* Very light green background */
-    color: #166534;            /* Dark green text */
-    padding: 0.5rem 1rem;      /* Inner padding */
-    border-radius: 20px;       /* Pill shape */
-    font-weight: 600;          /* Semi-bold */
-    font-size: 0.9rem;         /* Slightly smaller text */
+    background: #f0fdf4;
+    color: #166534;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
 }
 
-/* Quick specs row inside card */
 .car-specs {
-    display: grid;             /* Grid layout */
-    grid-template-columns: 1fr 1fr; 
-    /* Two columns: 2 specs per row */
-
-    gap: 1rem;                 /* Space between items */
-    margin-bottom: 1.5rem;     /* Space below specs section */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
 }
 
-/* Individual spec block (e.g., range, acceleration) */
 .spec-item {
-    text-align: center;        /* Center text horizontally */
+    text-align: center;
 }
 
-/* Big number/value for spec */
 .spec-value {
-    font-size: 1.2rem;         /* Larger text */
-    font-weight: 700;          /* Bold */
-    color: #1e293b;            /* Dark blue-gray */
-    display: block;            /* Display as block for stacking */
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1e293b;
+    display: block;
 }
 
-/* Small label under spec value */
 .spec-label {
-    font-size: 0.8rem;         /* Small text */
-    color: #64748b;            /* Gray-blue */
-    text-transform: uppercase; /* All caps */
-    letter-spacing: 0.5px;     /* Slightly spaced letters */
+    font-size: 0.8rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-/* Section on card showing basic dimensions */
 .car-dimensions {
-    background: #f8fafc;       /* Light background to separate section */
-    padding: 1rem;             /* Inner padding */
-    border-radius: 8px;        /* Rounded corners */
-    margin-bottom: 1rem;       /* Space below section */
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
 }
 
-/* Dimensions title */
 .car-dimensions h5 {
-    color: #475569;            /* Gray-blue */
-    margin-bottom: 0.5rem;     /* Small space under heading */
-    font-size: 0.9rem;         /* Smaller font */
+    color: #475569;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
 }
 
-/* Grid inside dimensions (length, width, height) */
 .dimensions-grid {
-    display: grid;             /* Grid layout */
-    grid-template-columns: repeat(3, 1fr); 
-    /* 3 equal columns */
-
-    gap: 0.5rem;               /* Space between items */
-    font-size: 0.85rem;        /* Smaller text */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    font-size: 0.85rem;
 }
 
-/* Individual dimension (e.g. Length) */
 .dimension-item {
-    text-align: center;        /* Center text */
+    text-align: center;
 }
 
-/* Container for card buttons */
 .car-actions {
-    display: flex;             /* Buttons in a row */
-    gap: 1rem;                 /* Space between buttons */
+    display: flex;
+    gap: 1rem;
 }
 
-
-/* ================================
-   Buttons
-   ================================ */
+/* =============== Buttons =============== */
 
 .btn {
-    padding: 0.75rem 1.5rem;   /* Button padding */
-    border: none;              /* Remove default border */
-    border-radius: 8px;        /* Rounded corners */
-    cursor: pointer;           /* Pointer on hover */
-    font-weight: 600;          /* Semi-bold text */
-    transition: all 0.3s;      /* Smooth transition for hover effects */
-    text-decoration: none;     /* No underline (if rendered as link) */
-    display: inline-block;     /* Respect padding properly */
-    text-align: center;        /* Center the text */
-    font-size: 0.9rem;         /* Slightly smaller text */
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    font-size: 0.9rem;
 }
 
-/* Primary action button (e.g., View Details) */
 .btn-primary {
-    background: #3b82f6;       /* Blue background */
-    color: white;              /* White text */
-    flex: 1;                   /* Take up remaining space in row */
+    background: #008612;
+    color: white;
+    flex: 1;
 }
 
-/* Hover state for primary button */
 .btn-primary:hover {
-    background: #2563eb;       /* Darker blue on hover */
+    background: #00bb19;
 }
 
-/* Secondary button style (not used for compare here) */
-.btn-secondary {
-    background: #f1f5f9;       /* Light gray background */
-    color: #475569;            /* Gray-blue text */
-    border: 1px solid #e2e8f0; /* Border to define button */
-}
-
-/* Hover state for secondary button */
-.btn-secondary:hover {
-    background: #e2e8f0;       /* Slightly darker gray on hover */
-}
-
-/* Compare button style */
 .btn-compare {
-    background: #f59e0b;       /* Orange background */
-    color: white;              /* White text */
+    background: #9c6300;
+    color: white;
 }
 
-/* Hover state for compare button */
 .btn-compare:hover {
-    background: #d97706;       /* Darker orange on hover */
+    background: #d97706;
 }
 
-/* Compare button when active (already in compare list) */
 .btn-compare.active {
-    background: #dc2626;       /* Red background indicates "remove" */
+    background: #dc2626;
 }
 
-
-/* ================================
-   Compare Section
-   ================================ */
+/* =============== Compare Section =============== */
 
 .compare-section {
-    background: #f8fafc;       /* Light background for contrast */
-    padding: 3rem 0;           /* Vertical padding */
-    border-top: 1px solid #e2e8f0; 
-    /* Line separating from cards section */
+    background: #f8fafc;
+    padding: 3rem 0;
+    border-top: 1px solid #e2e8f0;
 }
 
-/* Grid layout for comparison cards */
 .compare-grid {
-    display: grid;             
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-    /* Responsive columns */
-
-    gap: 2rem;                 /* Space between compare cards */
-    margin-bottom: 2rem;       /* Space below grid */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
 }
 
-/* Clear comparison button */
 #clearCompare {
-    background: #ef4444;       /* Red background */
-    color: white;              /* White text */
-    padding: 0.75rem 2rem;     /* Inner padding */
-    border: none;              /* No border */
-    border-radius: 8px;        /* Rounded corners */
-    cursor: pointer;           /* Pointer on hover */
-    font-weight: 600;          /* Semi-bold text */
+    background: #ef4444;
+    color: white;
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
 }
 
-/* Hover state for clear comparison button */
 #clearCompare:hover {
-    background: #dc2626;       /* Darker red on hover */
+    background: #dc2626;
 }
 
+/* =============== Modal =============== */
 
-/* ================================
-   Car Details Modal
-   ================================ */
-
-/* Modal overlay */
 .modal {
-    position: fixed;           /* Fixed to browser window */
-    z-index: 1000;             /* High z-index to appear above other content */
-    left: 0;                   /* Start at left edge */
-    top: 0;                    /* Start at top edge */
-    width: 100%;               /* Full width */
-    height: 100%;              /* Full height */
-    background-color: rgba(0, 0, 0, 0.5); 
-    /* Semi-transparent dark overlay */
-
-    backdrop-filter: blur(4px); /* Slight blur effect behind modal */
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
 }
 
-/* Modal box itself */
 .modal-content {
-    background-color: white;   /* White background */
-    margin: 2% auto;           /* Vertical margin & center horizontally */
-    border-radius: 12px;       /* Rounded corners */
-    width: 90%;                /* Take 90% of window width */
-    max-width: 1000px;         /* But no more than 1000px */
-    max-height: 90vh;          /* Limit height to 90% of viewport */
-    overflow-y: auto;          /* Scroll if content is too tall */
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); 
-    /* Strong shadow to pop above overlay */
+    background-color: white;
+    margin: 2% auto;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
 }
 
-/* Header within modal (title + close button) */
 .modal-header {
-    display: flex;             /* Align title and close button inline */
-    justify-content: space-between; 
-    /* Push title left, close button right */
-
-    align-items: center;       /* Vertically center */
-    padding: 2rem;             /* Inner padding */
-    border-bottom: 1px solid #e2e8f0; /* Line under header area */
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
-    /* Gradient background */
-
-    color: white;              /* White text */
-    border-radius: 12px 12px 0 0; /* Rounded top corners only */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem;
+    border-bottom: 1px solid #e2e8f0;
+    background: linear-gradient(135deg, #006840 0%, #4ba268 100%);
+    color: white;
+    border-radius: 12px 12px 0 0;
 }
 
-/* Modal title */
 .modal-header h2 {
-    margin: 0;                 /* Remove default margin */
-    font-size: 1.8rem;         /* Larger title font */
+    margin: 0;
+    font-size: 1.8rem;
 }
 
-/* Close (X) button in modal */
 .close {
-    color: white;              /* White X icon */
-    font-size: 2rem;           /* Large icon size */
-    font-weight: bold;         /* Bold */
-    cursor: pointer;           /* Pointer on hover */
-    width: 40px;               /* Fixed width */
-    height: 40px;              /* Fixed height */
-    display: flex;             /* Center icon */
-    align-items: center;       
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
     justify-content: center;
-    border-radius: 50%;        /* Circular shape */
-    transition: background-color 0.3s; /* Smooth hover background change */
+    border-radius: 50%;
+    transition: background-color 0.3s;
 }
 
-/* Close button hover effect */
 .close:hover {
-    background-color: rgba(255, 255, 255, 0.2); 
-    /* Light overlay on hover */
+    background-color: rgba(255,255,255,0.2);
 }
 
-/* Main body of modal */
 .modal-body {
-    padding: 2rem;             /* Inner padding */
+    padding: 2rem;
 }
 
-/* Grid for all sections inside modal (General, Performance, etc.) */
 .modal-grid {
-    display: grid;             
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-    /* Responsive grid columns */
-
-    gap: 2rem;                 /* Space between sections */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
 }
 
-/* Individual section inside modal */
 .modal-section {
-    background: #f8fafc;       /* Light background */
-    padding: 1.5rem;           /* Inner padding */
-    border-radius: 8px;        /* Rounded corners */
-    border: 1px solid #e2e8f0; /* Light border */
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
 }
 
-/* Section that should span full width (e.g., features) */
 .modal-section.full-width {
-    grid-column: 1 / -1;       /* Span all columns */
+    grid-column: 1 / -1;
 }
 
-/* Section titles */
 .modal-section h3 {
-    margin: 0 0 1rem 0;        /* No top margin, 1rem bottom */
-    color: #1e293b;            /* Dark blue-gray text */
-    font-size: 1.2rem;         /* Slightly larger font */
-    border-bottom: 2px solid #667eea; /* Colored underline */
-    padding-bottom: 0.5rem;    /* Space between title and content */
+    margin: 0 0 1rem 0;
+    color: #1e293b;
+    font-size: 1.2rem;
+    border-bottom: 2px solid #19863a;
+    padding-bottom: 0.5rem;
 }
 
-/* Grid for detail rows (label + value) inside modal */
 .detail-grid {
-    display: grid;             /* Grid layout */
-    gap: 1rem;                 /* Space between items */
+    display: grid;
+    gap: 1rem;
 }
 
-/* Single row with label + value */
 .detail-item {
-    display: flex;             /* Label and value in a row */
-    justify-content: space-between; 
-    /* Spread label left, value right */
-
-    align-items: center;       /* Vertically center */
-    padding: 0.5rem 0;         /* Vertical padding */
-    border-bottom: 1px solid #f1f5f9; 
-    /* Soft separator line */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f1f5f9;
 }
 
-/* Remove bottom border from last detail row */
 .detail-item:last-child {
     border-bottom: none;
 }
 
-/* Label in the detail row */
 .detail-label {
-    font-weight: 600;          /* Semi-bold */
-    color: #475569;            /* Gray-blue text */
+    font-weight: 600;
+    color: #475569;
 }
 
-/* Value in the detail row */
 .detail-value {
-    font-weight: 700;          /* Bold */
-    color: #1e293b;            /* Dark blue-gray */
-    text-align: right;         /* Align value to the right */
+    font-weight: 700;
+    color: #1e293b;
+    text-align: right;
 }
 
-/* Container for features tags */
 .features-list {
-    display: flex;             /* Layout tags in a row */
-    flex-wrap: wrap;           /* Wrap onto new lines as needed */
-    gap: 0.5rem;               /* Space between tags */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
-/* Individual feature tag */
 .feature-tag {
-    background: #667eea;       /* Indigo background */
-    color: white;              /* White text */
-    padding: 0.5rem 1rem;      /* Inner padding */
-    border-radius: 20px;       /* Pill shape */
-    font-size: 0.9rem;         /* Slightly smaller text */
-    font-weight: 500;          /* Medium weight */
+    background: #667eea;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
 }
 
-
-/* ================================
-   Responsive modal adjustments
-   ================================ */
+/* =============== Responsive =============== */
 
 @media (max-width: 768px) {
-    .modal-content {
-        margin: 1% auto;       /* Slightly smaller margins on small screens */
-        width: 95%;            /* Use more of the screen width */
-        max-height: 95vh;      /* Allow a bit more height */
-    }
-    
-    .modal-header {
-        padding: 1.5rem;       /* Slightly less padding */
-    }
-    
-    .modal-header h2 {
-        font-size: 1.5rem;     /* Slightly smaller title */
-    }
-    
-    .modal-body {
-        padding: 1.5rem;       /* Slightly less padding */
-    }
-    
-    .modal-grid {
-        grid-template-columns: 1fr; 
-        /* Single-column layout on small screens */
-
-        gap: 1.5rem;           /* Slightly smaller gaps */
-    }
-    
-    .detail-item {
-        flex-direction: column; /* Stack label above value */
-        align-items: flex-start;/* Align items to left */
-        gap: 0.25rem;           /* Small gap between label and value */
-    }
-    
-    .detail-value {
-        text-align: left;      /* Align value to left instead of right */
-    }
-}
-
-
-/* ================================
-   Footer
-   ================================ */
-
-footer {
-    background: #1e293b;       /* Dark background */
-    color: white;              /* White text */
-    padding: 2rem 0;           /* Vertical padding */
-    text-align: center;        /* Center text */
-}
-
-
-/* ================================
-   Responsive Design (general)
-   ================================ */
-
-@media (max-width: 768px) {
-    /* Stack header content on smaller screens */
     header .container {
-        flex-direction: column; /* Logo above nav */
-        gap: 1rem;              /* Space between them */
+        flex-direction: column;
+        gap: 1rem;
     }
-    
-    nav ul {
-        gap: 1rem;              /* Smaller gap between nav links */
-    }
-    
-    .hero h2 {
-        font-size: 2rem;        /* Slightly smaller hero title */
-    }
-    
-    .filter-group {
-        flex-direction: column; /* Stack filter controls vertically */
-        align-items: flex-start;/* Align to left */
-        gap: 1rem;              /* Space between controls */
-    }
-    
-    .grid {
-        grid-template-columns: 1fr; 
-        /* Single column cards on small screens */
-    }
-    
-    .car-specs {
-        grid-template-columns: 1fr; 
-        /* Specs stacked in one column */
-    }
-    
-    .car-actions {
-        flex-direction: column; /* Buttons stacked vertically */
-    }
-}
 
-/* Extra-small screens adjustments */
-@media (max-width: 480px) {
-    /* Stack search input and button */
-    .search-container {
-        flex-direction: column; /* Input above button */
+    nav ul {
+        gap: 1rem;
     }
-    
+
+    .hero h2 {
+        font-size: 2rem;
+    }
+
+    .search-container {
+        flex-direction: column;
+    }
+
     #searchInput,
     #searchBtn {
-        border-radius: 8px;     /* Fully rounded corners for each */
+        border-radius: 8px;
     }
-    
-    /* Stack card header content */
-    .car-header {
-        flex-direction: column; /* Title above price */
-        gap: 1rem;              /* Space between them */
+
+    .filter-group {
+        flex-direction: column;
     }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .car-specs {
+        grid-template-columns: 1fr;
+    }
+
+    .car-actions {
+        flex-direction: column;
+    }
+
+    .modal-content {
+        margin: 1% auto;
+        width: 95%;
+        max-height: 95vh;
+    }
+
+    .modal-header {
+        padding: 1.5rem;
+    }
+
+    .modal-body {
+        padding: 1.5rem;
+    }
+
+    .modal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+
+    .detail-value {
+        text-align: left;
+    }
+}
+
+footer {
+    background: #1e293b;
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
 }
